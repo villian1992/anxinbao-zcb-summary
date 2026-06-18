@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>支车宝安心宝整体业务流程说明</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #2d2821;
+      --muted: #766c61;
+      --line: rgba(116, 84, 42, .16);
+      --gold: #b77a2b;
+      --gold-deep: #6f430d;
+      --blue: #2d65c8;
+      --green: #2f9c62;
+      --orange: #e97835;
+      --red: #d94c38;
+      --shadow: 0 22px 70px rgba(91, 64, 32, .15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(183, 122, 43, .12), transparent 34%),
+        linear-gradient(315deg, rgba(45, 101, 200, .09), transparent 38%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 24px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .section,
+    .evidence-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, .92);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(32px, 5vw, 58px);
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -160px;
+      width: 360px;
+      height: 360px;
+      border: 36px solid rgba(45, 101, 200, .08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--gold-deep);
+      background: #fff1d7;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: .98;
+      letter-spacing: -1.6px;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .pill-link {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--gold-deep);
+      background: #fff3dc;
+      border: 1px solid rgba(183, 122, 43, .24);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .pill-link.primary {
+      color: #fff;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 253, 248, .88);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav a {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav a:hover {
+      color: var(--gold-deep);
+      background: #fff1d7;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: clamp(24px, 4vw, 36px);
+      border-radius: 28px;
+    }
+
+    .section-head {
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -.6px;
+    }
+
+    .section-note {
+      max-width: 760px;
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      background: rgba(255, 248, 237, .72);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-item {
+      min-height: 150px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #fff8ed;
+      border: 1px solid rgba(183, 122, 43, .14);
+    }
+
+    .summary-item b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold-deep);
+      font-size: 17px;
+    }
+
+    .summary-item p,
+    .note-list li {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .swim-board {
+      overflow-x: auto;
+      border: 1px solid #e7dac6;
+      border-radius: 22px;
+      background: #fffaf1;
+    }
+
+    .swim-grid {
+      display: grid;
+      grid-template-columns: 150px repeat(5, minmax(150px, 1fr));
+      min-width: 980px;
+    }
+
+    .swim-corner,
+    .swim-role {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      min-height: 68px;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      border-right: 1px solid #e7dac6;
+      border-bottom: 1px solid #e7dac6;
+      background: #f2e6d2;
+      color: var(--ink);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .swim-corner {
+      left: 0;
+      z-index: 3;
+      color: var(--gold-deep);
+      background: #fff1d7;
+    }
+
+    .swim-step,
+    .swim-cell {
+      min-height: 116px;
+      border-right: 1px solid #e7dac6;
+      border-bottom: 1px solid #e7dac6;
+      background: rgba(255, 255, 255, .66);
+    }
+
+    .swim-step {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      gap: 7px;
+      padding: 14px;
+      background: #fff6e8;
+    }
+
+    .swim-num {
+      width: fit-content;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .swim-title {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .swim-cell {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+
+    .swim-grid > :nth-last-child(-n+6) {
+      border-bottom: 0;
+    }
+
+    .swim-grid > :nth-child(6n) {
+      border-right: 0;
+    }
+
+    .swim-card {
+      width: 100%;
+      min-height: 84px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(183, 122, 43, .16);
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(87, 57, 21, .07);
+    }
+
+    .swim-card h3 {
+      margin: 0 0 7px;
+      font-size: 15px;
+      line-height: 1.32;
+    }
+
+    .swim-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .swim-card.user {
+      background: #e8f0ff;
+      border-color: rgba(45, 101, 200, .24);
+    }
+
+    .swim-card.platform {
+      background: #fff8e9;
+      border-color: rgba(183, 122, 43, .24);
+    }
+
+    .swim-card.law {
+      background: #f0eafe;
+      border-color: rgba(112, 80, 166, .22);
+    }
+
+    .swim-card.insurer {
+      background: #f3eefb;
+      border-color: rgba(112, 80, 166, .24);
+    }
+
+    .swim-card.yantu {
+      background: #e4f5ed;
+      border-color: rgba(47, 156, 98, .26);
+    }
+
+    .swim-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .swim-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e7dac6;
+    }
+
+    .swim-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .swim-dot.user-dot { background: var(--blue); }
+    .swim-dot.law-dot { background: #7050a6; }
+    .swim-dot.insurer-dot { background: #7b5db0; }
+    .swim-dot.yantu-dot { background: var(--green); }
+
+    .swim-note {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff8e9;
+      color: #7a4b0b;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+      border-radius: 22px;
+      background: #f9fbff;
+      border: 1px solid rgba(45, 101, 200, .13);
+    }
+
+    .panel h3 {
+      margin-bottom: 14px;
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .evidence-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .evidence-card {
+      position: sticky;
+      top: 92px;
+      padding: 24px;
+      border-radius: 28px;
+    }
+
+    .evidence-card h2 {
+      margin-bottom: 14px;
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .proof-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .proof-point {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border-radius: 16px;
+      background: #fff8ed;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .proof-point i {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--gold);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .doc-frame {
+      padding: 18px;
+      border-radius: 28px;
+      background: #e8e0d2;
+      border: 1px solid rgba(116, 84, 42, .14);
+      box-shadow: 0 24px 70px rgba(91, 64, 32, .18);
+    }
+
+    .doc-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .two-col,
+      .evidence-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .evidence-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 14px 44px;
+      }
+
+      .hero-main,
+      .section,
+      .evidence-card {
+        border-radius: 22px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-note {
+        margin-top: 12px;
+        max-width: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero-main,
+      .section,
+      .evidence-card,
+      .doc-frame {
+        box-shadow: none;
+      }
+
+      .evidence-card {
+        position: static;
+      }
+    }
+
+    .voucher-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .voucher-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: #fffdf8;
+      border: 1px solid rgba(116, 84, 42, .16);
+      box-shadow: 0 10px 26px rgba(91, 64, 32, .08);
+    }
+
+    .voucher-card h3 {
+      margin-bottom: 8px;
+      color: var(--gold-deep);
+      font-size: 20px;
+    }
+
+    .voucher-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .field-table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .field-table th,
+    .field-table td {
+      padding: 10px 12px;
+      border: 1px solid #eadcc7;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .field-table th {
+      width: 34%;
+      color: var(--gold-deep);
+      background: #fff4df;
+      font-weight: 900;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .metric-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: #f9fbff;
+      border: 1px solid rgba(45, 101, 200, .14);
+    }
+
+    .metric-card b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 16px;
+    }
+
+    .metric-card span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 980px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="overview">
+      <div class="hero-main">
+        <div>
+          <p class="eyebrow">支车宝 × 安心宝</p>
+          <h1>支车宝安心宝整体业务流程说明</h1>
+          <p class="lead">本服务围绕新车延期交付场景，把“审批链信息导入、权益领取、车辆与车主信息确认、保障提车时间确认、预约提车单电子签章、保障生效、一票两单核赔、交车保障金到账”串成闭环。4S 店先导入包含合同约定交车时间在内的审批链信息，支车宝完成记录；车主在车生活权益包中激活安心宝，4S 店完成签章后进入保障中；超过保障提车时间且车辆仍未交付时，车主可提交一票两单和收款账户申请理赔。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="pill-link primary" href="#flow">查看服务流程</a>
+          <a class="pill-link" href="#evidence">查看一票两单</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="页面导航">
+      <a href="#overview">业务概览</a>
+      <a href="#value">服务亮点</a>
+      <a href="#flow">流程拆解</a>
+      <a href="#operation">规则口径</a>
+      <a href="#evidence">一票两单</a>
+    </nav>
+
+    <section class="section" id="value">
+      <div class="section-head">
+        <h2>服务亮点</h2>
+        <p class="section-note">安心宝把泛新车纠纷收敛到“延期交付可赔付”这一高频、可凭证化场景，用户感知从抽象保险责任转为“超过保障提车时间仍未交车，可申请交车保障金”。</p>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-item">
+          <b>延期交付场景标准化</b>
+          <p>围绕审批链中的合同约定交车时间、用户确认的保障提车时间和车辆交付确认状态，判断是否达到保障金申请条件。</p>
+        </article>
+        <article class="summary-item">
+          <b>预约提车单电子签章留痕</b>
+          <p>用户激活并在线签字后生成电子版《预约提车单》，由合作 4S 店完成销售方电子签章后保险正式生效。</p>
+        </article>
+        <article class="summary-item">
+          <b>一票两单支撑核赔</b>
+          <p>购车发票、预约提车单和提车确认单共同证明真实交易、保障提车时间、交付确认状态和保障金核赔依据。</p>
+        </article>
+      </div>
+      <div class="metric-grid">
+        <div class="metric-card"><b>用户感知</b><span>“未按保障提车时间交车可申请交车保障金”，比旧式泛化权益更直观。</span></div>
+        <div class="metric-card"><b>平台价值</b><span>用保险机制承接赔付责任，降低平台直接补偿压力，并沉淀标准化履约记录。</span></div>
+        <div class="metric-card"><b>门店协同</b><span>4S 店导入审批链信息，并完成预约提车单电子签章。</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="section-head">
+        <h2>整体流程拆解</h2>
+        <p class="section-note">流程按时间顺序自上而下展开，每一行只放一个主动作，动作落在对应负责角色的泳道中，避免同一行多节点造成先后关系误读。</p>
+      </div>
+      <div class="swim-board">
+        <div class="swim-grid">
+          <div class="swim-corner">流程步骤</div>
+          <div class="swim-role">车主</div>
+          <div class="swim-role">支车宝平台</div>
+          <div class="swim-role">合作 4S 店</div>
+          <div class="swim-role">保险公司</div>
+          <div class="swim-role">平台指定服务公司</div>
+
+          <div class="swim-step"><span class="swim-num">01</span><div class="swim-title">4S 店导入审批链</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card law"><h3>导入审批链信息</h3><p>导入合同约定交车时间、车辆信息、成交价和门店信息。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">02</span><div class="swim-title">支车宝记录审批链</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>记录审批链</h3><p>接收并记录 4S 店导入的审批链信息，作为后续权益激活和校验依据。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">03</span><div class="swim-title">车主领取权益</div></div>
+          <div class="swim-cell"><article class="swim-card user"><h3>领取权益包</h3><p>扫码入会后领取车生活权益包，包内展示安心宝待激活。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">04</span><div class="swim-title">支车宝建立权益记录</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>建立权益记录</h3><p>绑定会员、门店、车辆订单和权益包发放记录。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">05</span><div class="swim-title">车主激活并签字</div></div>
+          <div class="swim-cell"><article class="swim-card user"><h3>确认信息并签字</h3><p>确认车主、车辆和保障提车时间，并完成在线签字。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">06</span><div class="swim-title">支车宝校验时间</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>规则校验</h3><p>校验保障提车时间不得晚于审批链中的合同约定交车时间。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">07</span><div class="swim-title">生成预约提车单</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>形成激活凭证</h3><p>生成电子版《预约提车单》，锁定激活时的关键事实。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">08</span><div class="swim-title">推送 4S 店签章</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>推送签章</h3><p>后台在线推送预约提车单给合作 4S 店。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">09</span><div class="swim-title">4S 店完成签章</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card law"><h3>完成电子签章</h3><p>4S 店完成销售方电子签章，保险进入正式生效状态。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">10</span><div class="swim-title">车主查看保障中</div></div>
+          <div class="swim-cell"><article class="swim-card user"><h3>查看保障中</h3><p>未超过保障提车时间时展示保障中，暂不可申请理赔；车辆已交付可确认已交付。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">11</span><div class="swim-title">车主发起理赔</div></div>
+          <div class="swim-cell"><article class="swim-card user"><h3>提交申请</h3><p>已过保障提车时间且车辆仍未交付时，上传购车发票并选择实名收款账户。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">12</span><div class="swim-title">支车宝汇总材料</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>汇总一票两单</h3><p>汇总购车发票、预约提车单、提车确认单和收款账户。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">13</span><div class="swim-title">支车宝平台初审</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>初审材料</h3><p>确认权益领取、签章状态、一票两单、逾期状态和非用户原因等条件。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">14</span><div class="swim-title">4S 店协助核验</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card law"><h3>协助核验</h3><p>必要时配合核验交付事实、交易变更和免责情形。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">15</span><div class="swim-title">保险公司核赔</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card insurer"><h3>核赔审核</h3><p>基于保险责任、单证材料和免责情形完成审核。</p></article></div>
+          <div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">16</span><div class="swim-title">保险公司赔付</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card insurer"><h3>赔付服务公司</h3><p>审核通过后按约定向平台指定服务公司支付赔款。</p></article></div>
+          <div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">17</span><div class="swim-title">服务公司代付</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card yantu"><h3>代收代付</h3><p>在用户授权前提下，按实名收款账户向车主发放交车保障金。</p></article></div>
+
+          <div class="swim-step"><span class="swim-num">18</span><div class="swim-title">支车宝发送通知</div></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"><article class="swim-card platform"><h3>发送通知</h3><p>同步打款状态，向车主发送到账提醒。</p></article></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+
+          <div class="swim-step"><span class="swim-num">19</span><div class="swim-title">车主查看到账</div></div>
+          <div class="swim-cell"><article class="swim-card user"><h3>查看到账结果</h3><p>收到短信或站内通知后，回到小程序查看保障金到账明细。</p></article></div>
+          <div class="swim-cell"></div>
+          <div class="swim-cell"></div><div class="swim-cell"></div><div class="swim-cell"></div>
+        </div>
+      </div>
+      <div class="swim-legend">
+        <span><i class="swim-dot user-dot"></i>车主前台动作</span>
+        <span><i class="swim-dot"></i>平台规则与流转</span>
+        <span><i class="swim-dot law-dot"></i>4S 店确认与签章</span>
+        <span><i class="swim-dot insurer-dot"></i>保险公司核赔</span>
+        <span><i class="swim-dot yantu-dot"></i>服务公司代收代付</span>
+      </div>
+      <p class="swim-note">核心口径：安心宝不是泛纠纷服务，C 端核心动作是领取权益后激活、确认保障提车时间、等待 4S 店电子签章生效，并在已过保障提车时间且车辆仍未交付时提交一票两单和收款账户发起理赔。</p>
+    </section>
+
+    <section class="section" id="operation">
+      <div class="section-head">
+        <h2>规则口径与风控点</h2>
+        <p class="section-note">安心宝的核心风险控制不在理赔阶段补材料，而在权益发放、激活、签章和保障提车时间固化时提前形成可信记录。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>激活与生效</h3>
+          <ul class="note-list">
+            <li>4S 店提前导入审批链信息，其中包含合同约定交车时间、车辆信息、成交价和门店信息。</li>
+            <li>支车宝接收并记录审批链信息，作为权益激活和保障提车时间校验依据。</li>
+            <li>用户确认的保障提车时间不得晚于审批链中的合同约定交车时间。</li>
+            <li>用户完成信息确认和在线签字后，生成电子版《预约提车单》。</li>
+            <li>4S 店完成销售方电子签章后保险正式生效，未签章不进入保障中状态。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>核赔与发放</h3>
+          <ul class="note-list">
+            <li>理赔需确认用户已领取权益、已激活保险、预约提车单已签章、一票两单完整且非用户原因延期。</li>
+            <li>提车确认单用于承载交付确认状态和核赔所需时间信息，不能在理赔阶段由用户随意回填。</li>
+            <li>交车保障金示例公式：min〔车辆价格 × 5% + 日赔付额度 × 延期天数，车辆成交价 × 20%〕。</li>
+            <li>用户变更车型、主动延期、贷款审批或付款原因导致延期，应纳入责任排除。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="evidence-layout">
+        <aside class="evidence-card">
+          <p class="eyebrow">一票两单</p>
+          <h2>凭证体系</h2>
+          <p class="section-note">一票两单把交易真实性、保障提车时间、交付确认状态和保障金核赔依据拆开留痕，避免理赔阶段回填关键事实。</p>
+          <div class="proof-points">
+            <div class="proof-point"><i>1</i><span>预约提车单证明用户激活时确认的保障提车时间，并需购买方签字和 4S 店电子签章。</span></div>
+            <div class="proof-point"><i>2</i><span>提车确认单承载交付确认状态和核赔所需时间信息，是触发保障金申请的关键凭证。</span></div>
+            <div class="proof-point"><i>3</i><span>购车发票证明真实购车交易、销售方、购买方、车辆信息和交易金额。</span></div>
+          </div>
+        </aside>
+        <div class="doc-frame">
+          <div class="voucher-stack">
+            <article class="voucher-card">
+              <h3>《预约提车单》</h3>
+              <p>用户激活安心宝并确认保障提车时间后生成，购买方在线签字、4S 店完成销售方电子签章后作为保险生效凭证。</p>
+              <table class="field-table">
+                <tr><th>关键字段</th><td>销售方、购买方、车辆品牌型号、车辆价格、保障提车时间、购买方签字、销售方电子签章</td></tr>
+                <tr><th>风控价值</th><td>锁定用户激活时确认的保障提车时间，避免延期发生后补填。</td></tr>
+              </table>
+            </article>
+            <article class="voucher-card">
+              <h3>《提车确认单》</h3>
+              <p>由平台结合交付确认规则和核赔要求形成，用于判断保障提车时间后车辆是否仍未完成交付。</p>
+              <table class="field-table">
+                <tr><th>关键字段</th><td>销售方、购买方、车辆品牌型号、交付确认状态、交付说明、系统确认信息</td></tr>
+                <tr><th>风控价值</th><td>承载是否达到理赔申请条件的关键事实，不由用户在理赔阶段自行填写。</td></tr>
+              </table>
+            </article>
+            <article class="voucher-card">
+              <h3>《购车发票》</h3>
+              <p>证明真实购车交易及车辆价格，支撑保司核赔时对交易主体、车辆信息和成交金额的判断。</p>
+              <table class="field-table">
+                <tr><th>关键字段</th><td>购买方、销售方、车辆信息、发票金额、开票时间</td></tr>
+                <tr><th>风控价值</th><td>校验交易真实性和车辆价格，作为保障金上限和金额计算的重要依据。</td></tr>
+              </table>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">支车宝安心宝整体业务流程说明 · 权益激活、预约提车单签章、一票两单核赔与交车保障金到账闭环</p>
+  </main>
+</body>
+</html>
